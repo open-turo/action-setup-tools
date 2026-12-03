@@ -92,6 +92,13 @@ runs:
       with:
         node-version: ${{ steps.detect-node.outputs.VERSION }}
 
+    # Node >= 25 no longer ships with corepack, so install it explicitly
+    # regardless of the package manager in use.
+    - name: Install corepack
+      if: steps.detect-node.outputs.VERSION != ''
+      shell: bash
+      run: npm install -g corepack
+
     # Detect which package manager to use based on lock files or explicit inputs.
     # Priority order: inputs > package.json#packageManager > lock files > default yarn v1
     - id: detect-package-manager
@@ -150,12 +157,9 @@ runs:
           ${{ steps.detect-package-manager.outputs.PACKAGE_MANAGER }}
         VERSION: ${{ steps.detect-package-manager.outputs.VERSION }}
       run: |
-        MAJOR="${VERSION%%.*}"
-        if [ "$PACKAGE_MANAGER" = "yarn" ] && [ -n "$VERSION" ] && [ "$MAJOR" -ge 2 ] 2>/dev/null; then
-          corepack enable
-          corepack prepare "yarn@${VERSION}" --activate
-        else
-          npm install -g "${PACKAGE_MANAGER}${VERSION:+@${VERSION}}"
+        corepack enable
+        if [ -n "$VERSION" ]; then
+          corepack prepare "${PACKAGE_MANAGER}@${VERSION}" --activate
         fi
 
     # Detect version for Go from input or common version files.
