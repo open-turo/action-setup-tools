@@ -92,6 +92,13 @@ runs:
       with:
         node-version: ${{ steps.detect-node.outputs.VERSION }}
 
+    # Node >= 25 no longer ships with corepack, so install it explicitly
+    # regardless of the package manager in use.
+    - name: Install corepack
+      if: steps.detect-node.outputs.VERSION != ''
+      shell: bash
+      run: npm install -g corepack
+
     # Detect which package manager to use based on lock files or explicit inputs.
     # Priority order: inputs > package.json#packageManager > lock files > default yarn v1
     - id: detect-package-manager
