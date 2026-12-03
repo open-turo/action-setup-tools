@@ -86,7 +86,7 @@ jobs:
           # Check versions
           go version | grep "1.17.1"
           java -version 2>&1 | grep "17.0.1"
-          node --version | grep "20.12.1"
+          node --version | grep "26.13.0"
           python3 --version | grep "Python 3\.14\."
           terraform --version | grep "1.1.1"
 
