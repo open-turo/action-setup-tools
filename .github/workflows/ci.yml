@@ -69,7 +69,7 @@ jobs:
         run: |
           echo "1.17.3" > .go-version
           echo "20.12.3" > .nvmrc
-          echo "3.12.3" > .python-version
+          echo "3.13" > .python-version
           echo "1.0.3" > .terraform-version
           echo "java=17.0.3-librca" > .sdkmanrc
 
@@ -87,7 +87,7 @@ jobs:
           go version | grep "1.17.1"
           java -version 2>&1 | grep "17.0.1"
           node --version | grep "20.12.1"
-          python3 --version | grep "3.12.1"
+          python3 --version | grep "Python 3\.14\."
           terraform --version | grep "1.1.1"
 
   action-test-double-run:
@@ -108,7 +108,7 @@ jobs:
           go: 1.17.2
           java: 17.0.2-tem
           node: 20.12.2
-          python: 3.12.2
+          python: "3.13"
           terraform: 1.1.2
 
       - name: Verify overwritten versions should match the previous step
@@ -116,5 +116,5 @@ jobs:
           go version | grep "1.17.2"
           java -version 2>&1 | grep "17.0.2"
           node --version | grep "20.12.2"
-          python3 --version 2>&1 | grep "3.12.2"
+          python3 --version 2>&1 | grep "Python 3\.13\."
           terraform --version | grep "1.1.2"
