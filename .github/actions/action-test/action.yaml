@@ -30,7 +30,7 @@ runs:
 
         check go version | grep "1.17.1"
         check java -version 2>&1 | grep "17.0.1"
-        check node --version | grep "20.12.1"
+        check node --version | grep "26.13.0"
         check python3 --version 2>&1 | grep "Python 3\.14\."
         check terraform version | grep "1.1.1"
     - name: Create version files
