@@ -97,7 +97,10 @@ runs:
     - name: Install corepack
       if: steps.detect-node.outputs.VERSION != ''
       shell: bash
-      run: npm install -g corepack
+      env:
+        # renovate: datasource=npm depName=corepack
+        COREPACK_VERSION: 0.37.0
+      run: npm install -g "corepack@${COREPACK_VERSION}"
 
     # Detect which package manager to use based on lock files or explicit inputs.
     # Priority order: inputs > package.json#packageManager > lock files > default yarn v1
